@@ -6,20 +6,90 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "vitaltrack",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vitaltrack.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "VitalTrack needs the camera to photograph meals and scan food barcodes.",
+        "NSPhotoLibraryUsageDescription": "VitalTrack needs photo access to analyze meal images.",
+        "NSHealthShareUsageDescription": "VitalTrack reads steps, active energy, and weight from Apple Health.",
+        "NSHealthUpdateUsageDescription": "VitalTrack can write nutrition and weight data to Apple Health.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ]
+      }
     },
     "android": {
+      "package": "com.vitaltrack.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B3D2E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS",
+        "health.READ_STEPS",
+        "health.READ_ACTIVE_CALORIES_BURNED",
+        "health.READ_WEIGHT",
+        "health.WRITE_NUTRITION",
+        "health.WRITE_WEIGHT"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow VitalTrack to access your photos for meal analysis.",
+          "cameraPermission": "Allow VitalTrack to take meal photos for calorie estimation."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1F7A5C"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow VitalTrack to use the camera for meal photos and barcode scanning.",
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0B3D2E"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "googleWebClientId": "REPLACE_WITH_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com",
+      "googleIosClientId": "",
+      "googleAndroidClientId": ""
     }
   }
 }
